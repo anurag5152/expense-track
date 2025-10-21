@@ -16,35 +16,25 @@ export default function SignupPage() {
   console.log("prevent default working");
 
   try {
-    // 1. 'fetch' returns a promise, so you must 'await' it.
-    // 2. The second argument to fetch is an 'options' object.
     const response = await fetch("http://localhost:5000/signup", {
-      // 3. Specify the method
       method: "POST",
 
-      // 4. Set headers so your server knows it's receiving JSON
       headers: {
         "Content-Type": "application/json",
       },
 
-      // 5. Convert your 'formData' state object into a JSON string
       body: JSON.stringify(formData), 
     });
 
-    // 6. Check if the network request itself was successful
     if (response.ok) {
-      const data = await response.json(); // Get the JSON data from the response
+      const data = await response.json();
       console.log("Form submitted successfully:", data);
-      // Example: redirect to login page on success
-      // navigate('/login'); 
     } else {
-      // Handle server errors (e.g., "Email already in use")
       const errorData = await response.json();
       console.error("Form submission failed:", errorData);
     }
 
   } catch (error) {
-    // Handle network errors (e.g., server is down, no connection)
     console.error("An error occurred:", error);
   }
 };
@@ -57,7 +47,6 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left Side - Blue Background with Text */}
       <div className="hidden lg:flex lg:w-1/2 bg-blue-600 p-16 flex-col justify-center text-white">
         <div className="max-w-lg">
           <div className="mb-8">
@@ -89,7 +78,6 @@ export default function SignupPage() {
         </div>
       </div>
 
-      {/* Right Side - White Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
         <div className="w-full max-w-md">
           <div className="mb-10">
@@ -98,7 +86,6 @@ export default function SignupPage() {
           </div>
 
           <div className="space-y-6">
-            {/* Username Input */}
             <div>
               <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
                 Username
@@ -117,7 +104,6 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {/* Email Input */}
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                 Email
@@ -136,7 +122,6 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {/* Password Input */}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
                 Password
@@ -162,7 +147,6 @@ export default function SignupPage() {
               </div>
             </div>
 
-            {/* Submit Button */}
             <button
               onClick={handleSubmit}
               className="w-full bg-blue-600 text-white py-3.5 rounded-lg font-semibold text-base hover:bg-blue-700 transition duration-200 mt-2"
@@ -171,7 +155,6 @@ export default function SignupPage() {
             </button>
           </div>
 
-          {/* Login Link */}
           <p className="mt-8 text-center text-gray-600">
             Already have an account?{' '}
             <span onClick={() => navigate("/")} className="text-blue-600 font-semibold hover:underline cursor-pointer">

@@ -1,6 +1,7 @@
 import { Mail, Lock, Eye, EyeOff, PieChart, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from "react-router";
+
 export default function LoginPage() {
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
@@ -8,13 +9,39 @@ export default function LoginPage() {
         email: '',
         password: ''
     });
+    const [error, setError] = useState('');
 
-    const handleSubmit = () => {
-        // Your API call will go here
-        console.log('Form submitted:', formData);
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setError(''); 
+
+        try {
+            const response = await fetch("http://localhost:5000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                console.log("Login successful:", data);
+                navigate('/dashboard'); 
+            } else {
+                const errorData = await response.json();
+                console.error("Login failed:", errorData);
+                setError(errorData.message);
+            }
+
+        } catch (error) {
+            console.error("An error occurred:", error);
+            setError('An error occurred. Please try again.');
+        }
     };
 
     const handleChange = (e) => {
+        setError('');
         setFormData({
             ...formData,
             [e.target.name]: e.target.value
@@ -23,21 +50,17 @@ export default function LoginPage() {
 
     return (
         <div className="min-h-screen flex">
-            {/* Left Side - Blue Background with Text */}
             <div className="hidden lg:flex lg:w-1/2 bg-blue-600 p-16 flex-col justify-center text-white">
                 <div className="max-w-lg">
                     <div className="mb-8">
                         <PieChart className="w-20 h-20 mb-6" strokeWidth={1.5} />
                     </div>
-
                     <h1 className="text-5xl font-bold mb-6 leading-tight">
                         Project Expense Tracker
                     </h1>
-
                     <p className="text-xl text-blue-100 mb-12 leading-relaxed">
                         Get a clear and detailed view of your project finances. Track every expense, visualize spending, and stay on budget.
                     </p>
-
                     <div className="space-y-4">
                         <div className="flex items-center space-x-3">
                             <CheckCircle className="w-6 h-6 text-blue-200 flex-shrink-0" />
@@ -55,7 +78,6 @@ export default function LoginPage() {
                 </div>
             </div>
 
-            {/* Right Side - White Form */}
             <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
                 <div className="w-full max-w-md">
                     <div className="mb-10">
@@ -64,7 +86,6 @@ export default function LoginPage() {
                     </div>
 
                     <div className="space-y-6">
-                        {/* Email Input */}
                         <div>
                             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                                 Email
@@ -83,7 +104,6 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        {/* Password Input */}
                         <div>
                             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
                                 Password
@@ -109,7 +129,12 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        {/* Submit Button */}
+                        {error && (
+                            <div className="text-red-600 text-sm text-center -my-2">
+                                {error}
+                            </div>
+                        )}
+
                         <button
                             onClick={handleSubmit}
                             className="w-full bg-blue-600 text-white py-3.5 rounded-lg font-semibold text-base hover:bg-blue-700 transition duration-200"
@@ -118,7 +143,6 @@ export default function LoginPage() {
                         </button>
                     </div>
 
-                    {/* Signup Link */}
                     <p className="mt-8 text-center text-gray-600">
                         Don't have an account?{' '}
                         <span onClick={() => navigate("/signup")} className="text-blue-600 font-semibold hover:underline cursor-pointer">
